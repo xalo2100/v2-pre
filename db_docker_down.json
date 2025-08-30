@@ -1,0 +1,12 @@
+{
+  "run": [
+    {
+      "method": "shell.run",
+      "params": {
+        "message": [
+          "docker rm -f simla-db || true"
+        ]
+      }
+    }
+  ]
+}

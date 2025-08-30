@@ -1,0 +1,15 @@
+{
+  "run": [
+    {
+      "method": "shell.run",
+      "params": {
+        "message": [
+          "docker ps >/dev/null 2>&1 || (echo 'Instala Docker para usar DB en contenedor' && exit 1)",
+          "docker volume create simla-pgdata >/dev/null 2>&1 || true",
+          "docker rm -f simla-db >/dev/null 2>&1 || true",
+          "docker run -d --name simla-db -e POSTGRES_DB=$DB_NAME -e POSTGRES_USER=$DB_USER -e POSTGRES_PASSWORD=$DB_PASS -p $DB_PORT:5432 -v simla-pgdata:/var/lib/postgresql/data postgres:14"
+        ]
+      }
+    }
+  ]
+}

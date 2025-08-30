@@ -1,0 +1,20 @@
+{
+  "daemon": true,
+  "run": [
+    {
+      "method": "shell.run",
+      "params": {
+        "path": "app/backend",
+        "message": [
+          "npm run start:prod"
+        ],
+        "on": [
+          {
+            "event": "/Nest application successfully started|API listening on|Listening on/i",
+            "done": true
+          }
+        ]
+      }
+    }
+  ]
+}

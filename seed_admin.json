@@ -1,0 +1,13 @@
+{
+  "run": [
+    {
+      "method": "shell.run",
+      "params": {
+        "path": "app/backend",
+        "message": [
+          "npm run seed:admin"
+        ]
+      }
+    }
+  ]
+}

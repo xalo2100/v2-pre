@@ -1,0 +1,30 @@
+{
+  "run": [
+    {
+      "method": "script.stop",
+      "params": {
+        "uri": "start_backend.json"
+      }
+    },
+    {
+      "method": "script.stop",
+      "params": {
+        "uri": "start_frontend.json"
+      }
+    },
+    {
+      "method": "shell.run",
+      "params": {
+        "message": [
+          "rm -rf app"
+        ]
+      }
+    },
+    {
+      "method": "local.toast",
+      "params": {
+        "text": "Reset completado \ud83e\uddf9"
+      }
+    }
+  ]
+}

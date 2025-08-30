@@ -1,0 +1,32 @@
+{
+  "daemon": true,
+  "run": [
+    {
+      "method": "shell.run",
+      "params": {
+        "path": "app/frontend",
+        "message": [
+          "npm run start"
+        ],
+        "on": [
+          {
+            "event": "/http:\\/\\/\\S+/",
+            "done": true
+          }
+        ]
+      }
+    },
+    {
+      "method": "local.set",
+      "params": {
+        "url": "{{input.event[0]}}"
+      }
+    },
+    {
+      "method": "local.toast",
+      "params": {
+        "text": "Frontend iniciado \ud83d\ude80 (ver bot\u00f3n Abrir Web)"
+      }
+    }
+  ]
+}

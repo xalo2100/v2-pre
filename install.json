@@ -1,0 +1,140 @@
+{
+  "pre": [
+    {
+      "env": "REPO_URL",
+      "title": "Repositorio (git)",
+      "default": "https://github.com/tu-org/saas-simla-starter.git"
+    },
+    {
+      "env": "PORT",
+      "title": "API Port",
+      "default": "4000"
+    },
+    {
+      "env": "CORS_ORIGIN",
+      "title": "CORS Origin",
+      "default": "http://localhost:3000"
+    },
+    {
+      "env": "DB_HOST",
+      "title": "DB Host",
+      "default": "localhost"
+    },
+    {
+      "env": "DB_PORT",
+      "title": "DB Port",
+      "default": "5432"
+    },
+    {
+      "env": "DB_NAME",
+      "title": "DB Name",
+      "default": "simla"
+    },
+    {
+      "env": "DB_USER",
+      "title": "DB User",
+      "default": "simla"
+    },
+    {
+      "env": "DB_PASS",
+      "title": "DB Pass",
+      "default": "simla"
+    },
+    {
+      "env": "JWT_SECRET",
+      "title": "JWT Secret",
+      "default": "change_me_please"
+    },
+    {
+      "env": "SUBS_ENABLED",
+      "title": "Habilitar Suscripciones",
+      "default": "true"
+    },
+    {
+      "env": "TRIAL_DAYS",
+      "title": "D\u00edas Trial",
+      "default": "7"
+    },
+    {
+      "env": "SUBS_GRACE_DAYS",
+      "title": "Grace (d\u00edas)",
+      "default": "3"
+    },
+    {
+      "env": "LLM_PROVIDER",
+      "title": "Proveedor IA (mock/openai)",
+      "default": "mock"
+    },
+    {
+      "env": "OPENAI_API_KEY",
+      "title": "OPENAI_API_KEY",
+      "default": ""
+    },
+    {
+      "env": "OPENAI_MODEL",
+      "title": "OPENAI_MODEL",
+      "default": "gpt-4o-mini"
+    },
+    {
+      "env": "ADMIN_EMAIL",
+      "title": "Admin email",
+      "default": "admin@simla.local"
+    },
+    {
+      "env": "ADMIN_PASSWORD",
+      "title": "Admin password",
+      "default": "admin123"
+    },
+    {
+      "env": "NEXT_PUBLIC_API_URL",
+      "title": "NEXT_PUBLIC_API_URL",
+      "default": "http://localhost:4000"
+    },
+    {
+      "env": "NEXT_PUBLIC_WS_URL",
+      "title": "NEXT_PUBLIC_WS_URL",
+      "default": "http://localhost:4000"
+    }
+  ],
+  "run": [
+    {
+      "when": "!{{kernel.exists('app')}}",
+      "method": "shell.run",
+      "params": {
+        "message": [
+          "git clone $REPO_URL app"
+        ]
+      }
+    },
+    {
+      "method": "shell.run",
+      "params": {
+        "path": "app/backend",
+        "message": [
+          "cp -n .env.example .env 2>/dev/null || true",
+          "cat > .env <<'EOF'\\nPORT=$PORT\\nCORS_ORIGIN=$CORS_ORIGIN\\nDB_HOST=$DB_HOST\\nDB_PORT=$DB_PORT\\nDB_NAME=$DB_NAME\\nDB_USER=$DB_USER\\nDB_PASS=$DB_PASS\\nJWT_SECRET=$JWT_SECRET\\nSUBS_ENABLED=$SUBS_ENABLED\\nTRIAL_DAYS=$TRIAL_DAYS\\nSUBS_GRACE_DAYS=$SUBS_GRACE_DAYS\\nLLM_PROVIDER=$LLM_PROVIDER\\nOPENAI_API_KEY=$OPENAI_API_KEY\\nOPENAI_MODEL=$OPENAI_MODEL\\nADMIN_EMAIL=$ADMIN_EMAIL\\nADMIN_PASSWORD=$ADMIN_PASSWORD\\nEOF",
+          "npm ci",
+          "npm run build"
+        ]
+      }
+    },
+    {
+      "method": "shell.run",
+      "params": {
+        "path": "app/frontend",
+        "message": [
+          "cp -n .env.local.example .env.local 2>/dev/null || true",
+          "cat > .env.local <<'EOF'\\nNEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL\\nNEXT_PUBLIC_WS_URL=$NEXT_PUBLIC_WS_URL\\nEOF",
+          "npm ci",
+          "npm run build"
+        ]
+      }
+    },
+    {
+      "method": "local.toast",
+      "params": {
+        "text": "Instalaci\u00f3n completada \u2705"
+      }
+    }
+  ]
+}
